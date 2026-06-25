@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Courses — Student Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <span class="eyebrow">Courses</span>
+  <h1>Course ro'yxati</h1>
+  <p>Barcha mavjud courselar.</p>
+</div>
+
+{% if perms.courses.add_course %}
+  <div style="margin-bottom:1.2rem;">
+    <a href="{% url 'course_create' %}" class="btn btn-accent">+ Yangi course qo'shish</a>
+  </div>
+{% endif %}
+
+<div class="card">
+  {% if courses %}
+    {% for course in courses %}
+      <div class="course-item">
+        <div>
+          <h3>{{ course.title }}</h3>
+          <p>{{ course.description|default:"Tavsif kiritilmagan." }}</p>
+          <div class="meta">
+            {{ course.created_by.get_full_name|default:course.created_by.username }} &middot;
+            {{ course.created_at|date:"d.m.Y" }}
+          </div>
+        </div>
+        <div class="course-actions">
+          {% if user == course.created_by or perms.courses.change_course %}
+            <a href="{% url 'course_update' course.pk %}" class="btn btn-outline btn-sm">Tahrirlash</a>
+          {% endif %}
+          {% if user == course.created_by or perms.courses.delete_course %}
+            <a href="{% url 'course_delete' course.pk %}" class="btn btn-danger btn-sm">O'chirish</a>
+          {% endif %}
+          {% if user.is_student %}
+            <a href="{% url 'course_enroll' course.pk %}" class="btn btn-outline btn-sm">Yozilish</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">Hozircha courselar mavjud emas.</div>
+  {% endif %}
+</div>
+{% endblock %}

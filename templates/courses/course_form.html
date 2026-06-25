@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{% if course %}Course tahrirlash{% else %}Yangi course{% endif %} — Student Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <span class="eyebrow">Courses</span>
+  <h1>{% if course %}Course'ni tahrirlash{% else %}Yangi course qo'shish{% endif %}</h1>
+</div>
+
+<div class="card card-narrow">
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label for="{{ form.title.id_for_label }}">Course nomi</label>
+      {{ form.title }}
+      {% for error in form.title.errors %}<ul class="errorlist"><li>{{ error }}</li></ul>{% endfor %}
+    </div>
+
+    <div class="form-group">
+      <label for="{{ form.description.id_for_label }}">Tavsif</label>
+      {{ form.description }}
+      {% for error in form.description.errors %}<ul class="errorlist"><li>{{ error }}</li></ul>{% endfor %}
+    </div>
+
+    <button type="submit" class="btn btn-accent btn-block">
+      {% if course %}Saqlash{% else %}Course yaratish{% endif %}
+    </button>
+  </form>
+
+  <p class="form-hint" style="margin-top:1rem;text-align:center;">
+    <a href="{% url 'course_list' %}">&larr; Course ro'yxatiga qaytish</a>
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Course o'chirish — Student Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <span class="eyebrow">Courses</span>
+  <h1>Course'ni o'chirish</h1>
+</div>
+
+<div class="card card-narrow">
+  <p>Haqiqatan ham <strong>"{{ course.title }}"</strong> course'ini o'chirmoqchimisiz? Bu amalni qaytarib bo'lmaydi.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div style="display:flex;gap:.6rem;">
+      <button type="submit" class="btn btn-danger">Ha, o'chirish</button>
+      <a href="{% url 'course_list' %}" class="btn btn-outline">Bekor qilish</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

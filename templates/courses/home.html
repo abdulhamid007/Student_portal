@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Student Portal{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <span class="eyebrow">Django Auth &amp; Authorization loyihasi</span>
+  <h1>O'quvchilar va o'qituvchilar uchun bitta makon.</h1>
+  <p>
+    Ro'yxatdan o'ting, courselarga yoziling yoki yangi kurs yarating —
+    barchasi rol asosidagi ruxsatlar bilan boshqariladi.
+  </p>
+
+  <div class="hero-actions">
+    {% if user.is_authenticated %}
+      <a href="{% url 'course_list' %}" class="btn btn-accent">Courselarni ko'rish</a>
+      <a href="{% url 'profile' %}" class="btn btn-outline">Profilim</a>
+    {% else %}
+      <a href="{% url 'register' %}" class="btn btn-accent">Ro'yxatdan o'tish</a>
+      <a href="{% url 'login' %}" class="btn btn-outline">Tizimga kirish</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="feature-grid">
+  <div class="feature-card">
+    <span class="num">Student</span>
+    <h3>Courselarni ko'rish</h3>
+    <p>Mavjud courselar ro'yxatini ko'ring va o'zingizga mosini tanlang.</p>
+  </div>
+  <div class="feature-card">
+    <span class="num">Teacher</span>
+    <h3>Course yaratish</h3>
+    <p>O'qituvchilar yangi course qo'shishi va boshqarishi mumkin.</p>
+  </div>
+  <div class="feature-card">
+    <span class="num">Admin</span>
+    <h3>To'liq boshqarish</h3>
+    <p>Foydalanuvchilar, group va permissionlarni admin panelda nazorat qiling.</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Profil — Student Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <span class="eyebrow">03 / Hisobim</span>
+  <h1>Profil</h1>
+  <p>Hisobingiz haqidagi ma'lumotlar.</p>
+</div>
+
+<div class="card">
+  <div class="profile-grid">
+    <div class="profile-field">
+      <div class="label">Username</div>
+      <div class="value">{{ user.username }}</div>
+    </div>
+    <div class="profile-field">
+      <div class="label">Email</div>
+      <div class="value">{{ user.email }}</div>
+    </div>
+    <div class="profile-field">
+      <div class="label">Ism</div>
+      <div class="value">{{ user.first_name|default:"—" }}</div>
+    </div>
+    <div class="profile-field">
+      <div class="label">Familiya</div>
+      <div class="value">{{ user.last_name|default:"—" }}</div>
+    </div>
+    <div class="profile-field">
+      <div class="label">Telefon raqami</div>
+      <div class="value">{{ user.phone_number|default:"—" }}</div>
+    </div>
+    <div class="profile-field">
+      <div class="label">Rol</div>
+      <div class="value">
+        <span class="role-pill {{ user.role }}">{{ user.get_role_display }}</span>
+      </div>
+    </div>
+    <div class="profile-field">
+      <div class="label">Ro'yxatdan o'tgan sana</div>
+      <div class="value">{{ user.date_joined|date:"d.m.Y H:i" }}</div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.6rem;display:flex;gap:.6rem;">
+    <a href="{% url 'profile_update' %}" class="btn btn-outline btn-sm">Profilni tahrirlash</a>
+    <a href="{% url 'password_reset' %}" class="btn btn-outline btn-sm">Parolni o'zgartirish</a>
+  </div>
+</div>
+{% endblock %}
